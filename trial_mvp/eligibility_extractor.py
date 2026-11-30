@@ -241,10 +241,12 @@ SENTENCES:
     return result
 
 
-def _cache_key(trial: dict) -> str:
+def _cache_key(trial: dict, with_llm: bool | None = None) -> str:
+    """Key for one trial's extraction; ``with_llm`` marks whether Gemini resolved ambiguous sentences."""
+    with_llm = bool(GEMINI_API_KEY) if with_llm is None else with_llm
     raw = json.dumps([EXTRACTOR_VERSION, trial.get("nct_id"), trial.get("eligibility_criteria", ""),
                       trial.get("minimum_age"), trial.get("maximum_age"), trial.get("sex"),
-                      GEMINI_MODEL, bool(GEMINI_API_KEY)],
+                      GEMINI_MODEL, with_llm],
                      ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
@@ -277,9 +279,12 @@ def extract_eligibility(trial: dict, use_cache: bool = True,
     source = str(trial.get("eligibility_criteria") or "")
     key = _cache_key(trial)
     if use_cache:
-        cached = _cache_get(key, source)
-        if cached:
-            return cached
+        # Without a key, a Gemini-checked entry (e.g. shipped in the repo) is still the better answer.
+        lookup = [key] if GEMINI_API_KEY else [_cache_key(trial, with_llm=True), key]
+        for candidate in lookup:
+            cached = _cache_get(candidate, source)
+            if cached:
+                return cached
 
     sentences = _criteria_sentences(source)
     decisions: dict[str, list[tuple[EvidenceStatus, str]]] = {group: [] for group in GROUP_PATTERNS}
