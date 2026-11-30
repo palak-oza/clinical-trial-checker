@@ -222,6 +222,13 @@ def main():
     p.add_argument("--output-usd-per-million", type=float, required=True)
     p.add_argument("--report", default=None)
     p.set_defaults(func=command_evaluate_clinical)
+    p = sub.add_parser("compare-conditions",
+                       help="Compare group exclusion rates across conditions on equal, recent samples")
+    p.add_argument("--per-query", type=int, default=5000, help="Most recent trials to analyse per query")
+    p.add_argument("--refresh", action="store_true", help="Re-download instead of reusing data/conditions/")
+    p.set_defaults(func=lambda a: print(json.dumps(
+        __import__("trial_mvp.condition_compare", fromlist=["x"]).compare_conditions(
+            per_query=a.per_query, refresh=a.refresh), indent=2, ensure_ascii=False)))
     p = sub.add_parser("clinical-redteam", help="Run quote-guard hard-case and harmless-lookalike checks")
     p.set_defaults(func=lambda a: print(json.dumps(run_guard_red_team(), indent=2)))
     p = sub.add_parser("check")

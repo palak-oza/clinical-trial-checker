@@ -90,6 +90,8 @@ def normalize_study(study: dict[str, Any], searched_condition: str) -> dict[str,
         "title": ident.get("briefTitle") or ident.get("officialTitle") or "Untitled study",
         "brief_summary": _get(ps, "descriptionModule", "briefSummary", default="") or "",
         "status": status.get("overallStatus", ""),
+        "first_posted": _get(status, "studyFirstPostDateStruct", "date", default="") or "",
+        "start_date": _get(status, "startDateStruct", "date", default="") or "",
         "study_type": design.get("studyType", ""),
         "phases": design.get("phases", []) or [],
         "conditions": conditions.get("conditions", []) or [],
@@ -140,7 +142,8 @@ def fetch_condition(condition: str, target_count: int = 150, page_size: int = 10
 
 
 def _fetch_query_records(query: str, query_type: str, page_size: int,
-                         target_count: int | None, pause_seconds: float) -> list[dict]:
+                         target_count: int | None, pause_seconds: float,
+                         sort: str | None = None) -> list[dict]:
     query_type = query_type.lower().strip()
     if query_type not in {"condition", "drug"}:
         raise ValueError("query_type must be 'condition' or 'drug'")
@@ -154,6 +157,8 @@ def _fetch_query_records(query: str, query_type: str, page_size: int,
     while True:
         params = {query_field: query, "pageSize": min(max(int(page_size), 1), 100),
                   "format": "json", "countTotal": "false"}
+        if sort:
+            params["sort"] = sort  # e.g. "StudyFirstPostDate:desc" for the most recent trials
         if token:
             params["pageToken"] = token
         payload = _api_get(params)

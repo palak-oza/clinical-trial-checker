@@ -251,10 +251,11 @@ def _cache_key(trial: dict, with_llm: bool | None = None) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def _cache_get(key: str, source: str):
-    if not CACHE_PATH.exists():
+def _cache_get(key: str, source: str, cache_path=None):
+    cache_path = cache_path or CACHE_PATH
+    if not cache_path.exists():
         return None
-    with closing(sqlite3.connect(CACHE_PATH, timeout=30)) as conn, conn:
+    with closing(sqlite3.connect(cache_path, timeout=30)) as conn, conn:
         conn.execute("CREATE TABLE IF NOT EXISTS extracted_eligibility (cache_key TEXT PRIMARY KEY, payload TEXT NOT NULL)")
         row = conn.execute("SELECT payload FROM extracted_eligibility WHERE cache_key=?", (key,)).fetchone()
     if not row:
@@ -265,16 +266,17 @@ def _cache_get(key: str, source: str):
         return None
 
 
-def _cache_put(key: str, extraction: EligibilityExtraction):
-    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(CACHE_PATH, timeout=30)) as conn, conn:
+def _cache_put(key: str, extraction: EligibilityExtraction, cache_path=None):
+    cache_path = cache_path or CACHE_PATH
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(cache_path, timeout=30)) as conn, conn:
         conn.execute("CREATE TABLE IF NOT EXISTS extracted_eligibility (cache_key TEXT PRIMARY KEY, payload TEXT NOT NULL)")
         conn.execute("INSERT OR REPLACE INTO extracted_eligibility(cache_key,payload) VALUES (?,?)",
                      (key, extraction.model_dump_json()))
 
 
 def extract_eligibility(trial: dict, use_cache: bool = True,
-                        llm_classifier=None) -> EligibilityExtraction:
+                        llm_classifier=None, cache_path=None) -> EligibilityExtraction:
     """Extract each population-group status and enforce verbatim quote grounding through Pydantic."""
     source = str(trial.get("eligibility_criteria") or "")
     key = _cache_key(trial)
@@ -282,7 +284,7 @@ def extract_eligibility(trial: dict, use_cache: bool = True,
         # Without a key, a Gemini-checked entry (e.g. shipped in the repo) is still the better answer.
         lookup = [key] if GEMINI_API_KEY else [_cache_key(trial, with_llm=True), key]
         for candidate in lookup:
-            cached = _cache_get(candidate, source)
+            cached = _cache_get(candidate, source, cache_path)
             if cached:
                 return cached
 
@@ -352,5 +354,5 @@ def extract_eligibility(trial: dict, use_cache: bool = True,
         source_hash=hashlib.sha256(criteria.encode("utf-8")).hexdigest(),
     )
     if use_cache and not llm_failed:
-        _cache_put(key, extraction)
+        _cache_put(key, extraction, cache_path)
     return extraction
