@@ -1,0 +1,29 @@
+# Environment and secrets
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+
+# Data: ignore everything by default, then allow only what the hosted app needs to run.
+data/*
+!data/trials.json
+!data/population_cards.json
+!data/rag_chunks.jsonl
+!data/query_manifest.json
+!data/corpus_manifest.json
+!data/chroma_db/
+# Warm extraction cache: lets visitors' checks skip most Gemini calls.
+!data/eligibility_cache.sqlite3
+# Rebuildable locally; embedding_cache.sqlite3 (110 MB) is over GitHub's 100 MB file limit.
+data/embedding_cache.sqlite3
+data/llm_cache.sqlite3
+data/applicability_cache.sqlite3
+data/splits/
+
+# Generated outputs (gap map is shown in the app if present)
+outputs/*
+!outputs/.gitkeep
+!outputs/gap_map.json
+!outputs/gap_map_trials.csv

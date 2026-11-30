@@ -1,0 +1,6 @@
+# Keep data, index and cache files byte-identical across Windows and the Linux host.
+data/** -text
+outputs/** -text
+*.sqlite3 binary
+*.bin binary
+*.pickle binary

@@ -1,0 +1,25 @@
+﻿# Exact versions tested locally (Python 3.11). Pinned so a hosted deploy installs the same
+# packages; chromadb in particular must match the version that built data/chroma_db/.
+
+# Streamlit UI and ClinicalTrials.gov API client
+streamlit==1.66.1
+requests==2.34.2
+python-dotenv==1.2.4
+
+# Gemini and validated extraction
+google-genai==1.75.0
+pydantic==2.14.1
+
+# SentenceTransformers embeddings and ChromaDB retrieval
+sentence-transformers==6.2.0
+transformers==5.20.2
+# Linux hosts (Streamlit Cloud, Hugging Face): CPU-only build, ~200 MB instead of ~3 GB of CUDA libraries.
+# The wheel is for Python 3.11, so pick Python 3.11 in the host's settings.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64"
+torch==2.14.1 ; sys_platform != "linux" or platform_machine != "x86_64"
+chromadb==1.5.9
+numpy==2.4.6
+
+# Evaluation reports and agreement metrics
+pandas==3.1.0
+scikit-learn==1.9.1

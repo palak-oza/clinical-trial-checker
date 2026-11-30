@@ -1,0 +1,172 @@
+{
+  "query": "antibiotics",
+  "query_type": "drug",
+  "trial_count": 6465,
+  "groups": {
+    "pregnancy": {
+      "excluded_trials": 2781,
+      "total_trials": 6465,
+      "share_excluded": 0.4301624129930394,
+      "status_counts": {
+        "excluded": 2781,
+        "included": 143,
+        "conditional": 218,
+        "not_stated": 3323
+      }
+    },
+    "breastfeeding": {
+      "excluded_trials": 1636,
+      "total_trials": 6465,
+      "share_excluded": 0.2530549110595514,
+      "status_counts": {
+        "excluded": 1636,
+        "included": 40,
+        "conditional": 29,
+        "not_stated": 4760
+      }
+    },
+    "kidney_impairment": {
+      "excluded_trials": 1242,
+      "total_trials": 6465,
+      "share_excluded": 0.19211136890951275,
+      "status_counts": {
+        "excluded": 1242,
+        "included": 155,
+        "conditional": 162,
+        "not_stated": 4906
+      }
+    },
+    "liver_impairment": {
+      "excluded_trials": 1066,
+      "total_trials": 6465,
+      "share_excluded": 0.1648878576952823,
+      "status_counts": {
+        "excluded": 1066,
+        "included": 96,
+        "conditional": 187,
+        "not_stated": 5116
+      }
+    },
+    "allergy": {
+      "excluded_trials": 146,
+      "total_trials": 6465,
+      "share_excluded": 0.022583139984532097,
+      "status_counts": {
+        "excluded": 146,
+        "included": 4,
+        "conditional": 2483,
+        "not_stated": 3832
+      }
+    },
+    "cancer": {
+      "excluded_trials": 952,
+      "total_trials": 6465,
+      "share_excluded": 0.14725444702242846,
+      "status_counts": {
+        "excluded": 952,
+        "included": 187,
+        "conditional": 500,
+        "not_stated": 4826
+      }
+    },
+    "immunocompromised": {
+      "excluded_trials": 1450,
+      "total_trials": 6465,
+      "share_excluded": 0.2242846094354215,
+      "status_counts": {
+        "excluded": 1450,
+        "included": 105,
+        "conditional": 309,
+        "not_stated": 4601
+      }
+    }
+  },
+  "by_query": {
+    "antibiotics": {
+      "trial_count": 6465,
+      "groups": {
+        "pregnancy": {
+          "excluded_trials": 2781,
+          "total_trials": 6465,
+          "share_excluded": 0.4301624129930394,
+          "status_counts": {
+            "excluded": 2781,
+            "included": 143,
+            "conditional": 218,
+            "not_stated": 3323
+          }
+        },
+        "breastfeeding": {
+          "excluded_trials": 1636,
+          "total_trials": 6465,
+          "share_excluded": 0.2530549110595514,
+          "status_counts": {
+            "excluded": 1636,
+            "included": 40,
+            "conditional": 29,
+            "not_stated": 4760
+          }
+        },
+        "kidney_impairment": {
+          "excluded_trials": 1242,
+          "total_trials": 6465,
+          "share_excluded": 0.19211136890951275,
+          "status_counts": {
+            "excluded": 1242,
+            "included": 155,
+            "conditional": 162,
+            "not_stated": 4906
+          }
+        },
+        "liver_impairment": {
+          "excluded_trials": 1066,
+          "total_trials": 6465,
+          "share_excluded": 0.1648878576952823,
+          "status_counts": {
+            "excluded": 1066,
+            "included": 96,
+            "conditional": 187,
+            "not_stated": 5116
+          }
+        },
+        "allergy": {
+          "excluded_trials": 146,
+          "total_trials": 6465,
+          "share_excluded": 0.022583139984532097,
+          "status_counts": {
+            "excluded": 146,
+            "included": 4,
+            "conditional": 2483,
+            "not_stated": 3832
+          }
+        },
+        "cancer": {
+          "excluded_trials": 952,
+          "total_trials": 6465,
+          "share_excluded": 0.14725444702242846,
+          "status_counts": {
+            "excluded": 952,
+            "included": 187,
+            "conditional": 500,
+            "not_stated": 4826
+          }
+        },
+        "immunocompromised": {
+          "excluded_trials": 1450,
+          "total_trials": 6465,
+          "share_excluded": 0.2242846094354215,
+          "status_counts": {
+            "excluded": 1450,
+            "included": 105,
+            "conditional": 309,
+            "not_stated": 4601
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Registry criteria show who could enroll, not who did.",
+    "Free-text eligibility criteria are noisy and may be incomplete."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "source": "ClinicalTrials.gov API v2",
+  "data_dir": "data",
+  "trial_count": 6465,
+  "rag_chunk_count": 12640,
+  "split_counts": {
+    "train": 4525,
+    "dev": 969,
+    "test": 971
+  },
+  "split_by": "trial ID (prevents examples from the same trial crossing splits)",
+  "retrieval_method": "SentenceTransformers embeddings stored in persistent ChromaDB; cosine similarity",
+  "random_seed": 42,
+  "files": [
+    "trials.json",
+    "population_cards.json",
+    "rag_chunks.jsonl",
+    "splits/train_trials.json",
+    "splits/dev_trials.json",
+    "splits/test_trials.json"
+  ],
+  "vector_index": {
+    "vector_index_built": true,
+    "collection": "clinical_trial_eligibility_chunks",
+    "chunk_count": 12640,
+    "chroma_path": "data/chroma_db",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimensions": 384,
+    "embedding_cache_used": true
+  }
+}

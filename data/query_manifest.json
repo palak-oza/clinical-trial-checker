@@ -1,0 +1,11 @@
+{
+  "query": "antibiotics",
+  "queries": [
+    "antibiotics"
+  ],
+  "query_type": "drug",
+  "query_parameter": "query.intr",
+  "page_size": 100,
+  "trial_count": 6465,
+  "pagination": "nextPageToken -> pageToken"
+}
